@@ -2,171 +2,240 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>EatNow 使用者回饋單</title>
-<meta name="claude:search" content="EatNow 興大周邊餐廳查詢程式的使用者回饋表單。填寫組別、勾選建議功能、用手指或滑鼠簽名後送出，另有統計頁可看各功能票數與收集到的組別數。類似簡易問卷或簽到表。">
+<title>使用者回饋單 / User Feedback</title>
+<meta name="claude:search" content="可自訂的使用者回饋表單：可新增、刪除、排序題目與選項，設定必填，支援中英文切換與手寫簽名，另有統計頁與簽名總表。類似簡易問卷或簽到表。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#faf7f2;--card:#fff;--ink:#2b2622;--mute:#6f665d;--line:#e2d9cd;--acc:#d9531e;--accink:#fff;--ok:#2e7d4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1917;--card:#292524;--ink:#f3ece4;--mute:#b3a89c;--line:#44403c;--acc:#f0763f;--accink:#1c1917;--ok:#6fcf97;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1c1917;--card:#292524;--ink:#f3ece4;--mute:#b3a89c;--line:#44403c;--acc:#f0763f;--accink:#1c1917;--ok:#6fcf97;color-scheme:dark}
+:root{color-scheme:light;--bg:#fffaf4;--card:#fff;--ink:#3d3630;--mute:#8a7f74;--line:#f0e3d6;--acc:#f29469;--accd:#e07a4d;--soft:#fff0e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px}
-h1{font-size:22px;margin:8px 0 2px}
-.sub{color:var(--mute);margin:0 0 14px;font-size:14px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{flex:1}
-fieldset,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+main{max-width:680px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tabs{display:flex;gap:8px;margin:8px 0 12px}.tabs button{flex:1}
+fieldset,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(160,120,80,.06)}
 legend{font-weight:700;padding:0 6px}
-label.opt{display:flex;gap:10px;align-items:center;padding:8px 4px;cursor:pointer}
+.req{color:#d9534f;margin-left:3px}
+label.opt{display:flex;gap:10px;align-items:center;padding:7px 4px;cursor:pointer}
 label.opt input{width:20px;height:20px;accent-color:var(--acc);flex:none}
-input[type=text],input[type=number],textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
-button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700;width:100%;padding:14px}
-button.on{border-color:var(--acc);color:var(--acc);font-weight:700}
-canvas{width:100%;height:150px;border:2px dashed var(--line);border-radius:10px;background:#fff;touch-action:none;display:block}
-.row{display:flex;gap:8px;align-items:center;margin-top:8px}
-.err{color:#c0392b;font-size:14px;min-height:20px}
-.big{font-size:32px;font-weight:800;color:var(--acc)}
-.bar{height:14px;background:var(--acc);border-radius:7px;min-width:2px}
-.stat{display:grid;grid-template-columns:1fr 40px;gap:4px 10px;align-items:center;font-size:15px}
-.stat div:nth-child(even){text-align:right}
+input[type=text],input[type=number],textarea,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fffdfa;color:var(--ink);font:inherit}
+button{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:var(--soft)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700;width:100%;padding:13px}
+button.pri:hover{background:var(--accd)}
+button.on{background:var(--soft);border-color:var(--acc);color:var(--accd);font-weight:700}
+button.sm{padding:5px 10px;font-size:14px}
+canvas{width:100%;height:150px;border:2px dashed #e9d4c0;border-radius:12px;background:#fff;touch-action:none;display:block}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.err{color:#d9534f;font-size:14px;min-height:20px}
+.big{font-size:32px;font-weight:800;color:var(--accd)}
+.bar{height:12px;background:var(--acc);border-radius:6px;min-width:2px}
+.stat{display:grid;grid-template-columns:1fr 36px;gap:4px 10px;align-items:center;font-size:15px}
+.stat>div:nth-child(even){text-align:right}
 .wrap{overflow-x:auto}
 .thanks{text-align:center;padding:40px 10px}
+.qe{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:#fffdfa}
+.qe label{font-size:13px;color:var(--mute);display:block;margin-top:6px}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<h1>EatNow 使用者回饋單</h1>
-<p class="sub">興大周邊餐廳查詢程式 · 試玩完花 30 秒填一下就好,謝謝!</p>
-<div class="tabs">
-<button id="tabForm" class="on" type="button">填寫回饋</button>
-<button id="tabStats" type="button">統計(組員用)</button>
-</div>
+<div class="top"><div><h1 id="ttl"></h1><p class="sub" id="sub"></p></div><button id="lang" type="button" class="sm">EN</button></div>
+<div class="tabs"><button id="tabForm" type="button" data-t="tabForm"></button><button id="tabStats" type="button" data-t="tabStats"></button><button id="tabEdit" type="button" data-t="tabEdit"></button></div>
 
-<section id="viewForm">
-<div id="formBox">
-<fieldset><legend>1. 你是哪一組?</legend>
-<input id="grp" type="number" min="1" max="30" inputmode="numeric" placeholder="輸入組別數字,例如 5">
-<div class="row"><input id="nm" type="text" placeholder="姓名(選填)"></div></fieldset>
-
-<fieldset><legend>2. 你覺得最需要改進什麼?(可複選)</legend><div id="feat"></div></fieldset>
-
-<fieldset><legend>3. 選單清不清楚?</legend><div id="clear"></div></fieldset>
-
-<fieldset><legend>4. 資料有錯嗎?(店搬家、歇業、時間不對)</legend>
-<textarea id="dataErr" rows="2" placeholder="例如:某某店已經搬走了"></textarea></fieldset>
-
-<fieldset><legend>5. 其他建議</legend><textarea id="other" rows="2"></textarea></fieldset>
-
-<fieldset><legend>6. 簽名</legend>
+<section id="vForm">
+<div id="formBox"><div id="qs"></div>
+<fieldset><legend><span data-t="sig"></span><span class="req" id="sigStar">*</span></legend>
 <canvas id="sig"></canvas>
-<div class="row"><button type="button" id="clr">清除重簽</button><span class="sub" style="margin:0">用手指或滑鼠在框內簽名</span></div></fieldset>
-
+<div class="row"><button type="button" id="clr" class="sm" data-t="clear"></button><span class="sub" style="margin:0" data-t="sigHint"></span></div></fieldset>
 <div class="err" id="err" role="alert"></div>
-<button class="pri" id="send" type="button">送出回饋</button>
-</div>
-<div class="thanks" id="thanks" hidden>
-<div class="big">謝謝你!</div>
-<p>已收到你的回饋。</p>
-<button class="pri" id="again" type="button">下一位同學填寫</button>
-</div>
+<button class="pri" id="send" type="button" data-t="send"></button></div>
+<div class="thanks" id="thanks" hidden><div class="big" data-t="thanks"></div><p data-t="thanksSub"></p><button class="pri" id="again" type="button" data-t="again"></button></div>
 </section>
 
-<section id="viewStats" hidden>
-<div class="card"><div class="sub" style="margin:0">收集到的組別數(成績依據)</div><div class="big" id="nGroups">0</div>
-<div class="sub" id="groupList" style="margin:0"></div></div>
-<div class="card"><div class="sub" style="margin:0">總回覆數</div><div class="big" id="nResp">0</div></div>
-<div class="card"><b>各功能被勾選的次數</b><div class="stat" id="featStat" style="margin-top:10px"></div></div>
-<div class="card"><b>文字建議</b><div id="texts" style="margin-top:8px"></div></div>
+<section id="vStats" hidden>
+<div class="card"><div class="sub" style="margin:0" data-t="groups"></div><div class="big" id="nG">0</div><div class="sub" id="gList" style="margin:0"></div></div>
+<div class="card"><div class="sub" style="margin:0" data-t="resp"></div><div class="big" id="nR">0</div></div>
+<div id="statQs"></div>
+<div class="card"><b data-t="sigs"></b><div id="sigs" class="wrap" style="margin-top:8px"></div></div>
 <div class="card">
-<button type="button" id="dlCsv">下載 CSV(不含簽名圖)</button>
-<div class="row"><button type="button" id="dlSig">下載簽名圖資料(JSON)</button></div>
-<div class="row"><button type="button" id="wipe">清空所有資料</button></div>
-<textarea id="fallback" rows="4" hidden style="margin-top:8px" readonly></textarea>
-<p class="sub" id="storeNote"></p></div>
+<div class="row"><button type="button" id="dlCsv" data-t="dlCsv"></button></div>
+<div class="row"><button type="button" id="dlSheet" data-t="dlSheet"></button></div>
+<div class="row"><button type="button" id="dlSig" data-t="dlSig"></button></div>
+<div class="row"><button type="button" id="wipe" data-t="wipe"></button></div>
+<textarea id="fb" rows="4" hidden readonly style="margin-top:8px"></textarea>
+<p class="sub" id="note"></p></div>
+</section>
+
+<section id="vEdit" hidden>
+<div class="card"><p class="sub" data-t="editHint"></p>
+<label class="sub" data-t="eTitle"></label><div class="row" style="margin-top:2px"><input type="text" id="tZh" placeholder="中文"><input type="text" id="tEn" placeholder="English"></div>
+<label class="sub" data-t="eSub"></label><div class="row" style="margin-top:2px"><input type="text" id="sZh" placeholder="中文"><input type="text" id="sEn" placeholder="English"></div>
+<div class="row"><label class="chk"><input type="checkbox" id="sigReq"><span data-t="sigReq"></span></label></div></div>
+<div id="qEd"></div>
+<div class="row"><button type="button" id="addQ" data-t="addQ"></button><button type="button" id="reset" data-t="reset"></button></div>
 </section>
 </main>
 
 <script>
 (function(){
-var FEATS=["隨機推薦想要「再抽一次」","店家太多,想要分頁顯示","想看到資料是否已確認","想直接看到「現在營業中」標示","選單想要能「返回上一層」","想要更多排序方式","想排除「今天不想吃的店」","畫面想更好看(顏色、排版)","想要地圖或距離","想要評分或評論"];
-var CLEAR=["很清楚","還好","有點亂"];
-var KEY="eatnow-feedback-v1",mem=[],canStore=true;
+var T={zh:{tabForm:"填寫回饋",tabStats:"統計",tabEdit:"編輯問卷",sig:"簽名",sigHint:"用手指或滑鼠在框內簽名",clear:"清除重簽",send:"送出回饋",thanks:"謝謝你!",thanksSub:"已收到你的回饋。",again:"下一位同學填寫",groups:"收集到的組別數",resp:"總回覆數",sigs:"簽名總表",dlCsv:"下載 CSV(不含簽名圖)",dlSheet:"下載簽名總表(可列印網頁)",dlSig:"下載簽名圖資料(JSON)",wipe:"清空所有回覆",wipe2:"再按一次確認清空",noData:"(還沒有資料)",needSig:"請在簽名框內簽名",needQ:"這題必填:",noteOk:"資料存在這台裝置的瀏覽器裡,請用同一台裝置收集,並在活動後下載備份。",noteBad:"這個瀏覽器不允許儲存,重新整理後資料會消失,請隨時下載備份。",editHint:"改動會自動儲存。已收集的回覆不會被刪除,但若改了選項文字,舊回覆會分開統計。選項每行一個,可用「|」加英文,例如:很清楚|Very clear",eTitle:"標題(中文 / English)",eSub:"副標題(中文 / English)",sigReq:"簽名必填",addQ:"+ 新增題目",reset:"還原預設問卷",delQ:"刪除",up:"上移",dn:"下移",qZh:"題目(中文)",qEn:"題目(English)",qType:"題型",req:"必填",opts:"選項",tShort:"短文字",tLong:"長文字",tNum:"數字",tCheck:"複選",tRadio:"單選",gTag:"組別題(用來計算收集到幾組)",group:"組",confirmDel:"再按一次刪除",confirmReset:"再按一次確認還原",other:"其他"},
+en:{tabForm:"Feedback",tabStats:"Stats",tabEdit:"Edit form",sig:"Signature",sigHint:"Sign with your finger or mouse",clear:"Clear",send:"Submit",thanks:"Thank you!",thanksSub:"Your feedback has been received.",again:"Next person",groups:"Groups collected",resp:"Total responses",sigs:"Signature sheet",dlCsv:"Download CSV (no signatures)",dlSheet:"Download signature sheet (printable)",dlSig:"Download signature data (JSON)",wipe:"Clear all responses",wipe2:"Press again to confirm",noData:"(No data yet)",needSig:"Please sign in the box",needQ:"Required: ",noteOk:"Data is stored in this device’s browser. Use one device and download a backup afterwards.",noteBad:"This browser blocks storage; data is lost on refresh. Download backups often.",editHint:"Changes save automatically. Existing responses are kept, but if you rename an option, old answers are counted separately. One option per line; add English with | e.g. 很清楚|Very clear",eTitle:"Title (Chinese / English)",eSub:"Subtitle (Chinese / English)",sigReq:"Signature required",addQ:"+ Add question",reset:"Restore default form",delQ:"Delete",up:"Up",dn:"Down",qZh:"Question (Chinese)",qEn:"Question (English)",qType:"Type",req:"Required",opts:"Options",tShort:"Short text",tLong:"Long text",tNum:"Number",tCheck:"Checkboxes",tRadio:"Single choice",gTag:"Group question (used to count groups)",group:"Group ",confirmDel:"Press again to delete",confirmReset:"Press again to restore",other:"Other"}};
+var DEF=function(){return{title:{zh:"EatNow 使用者回饋單",en:"EatNow User Feedback"},sub:{zh:"試玩完花 30 秒填一下就好,謝謝!",en:"Takes 30 seconds after trying the program. Thank you!"},sigReq:true,qs:[
+{id:"group",g:1,type:"number",req:1,zh:"你是哪一組?",en:"Which group are you from?",opts:""},
+{id:"name",type:"short",req:0,zh:"姓名(選填)",en:"Name (optional)",opts:""},
+{id:"feat",type:"check",req:0,zh:"你覺得最需要改進什麼?(可複選)",en:"What needs the most improvement? (multiple)",opts:"隨機推薦想要「再抽一次」|Add a re-roll for random pick\n店家太多,想要分頁顯示|Paginate long lists\n想看到資料是否已確認|Show whether data is verified\n想直接看到「現在營業中」標示|Show an open-now label\n選單想要能「返回上一層」|Add a back option in menus\n想要更多排序方式|More sorting options\n想排除「今天不想吃的店」|Exclude places I skipped today\n畫面想更好看(顏色、排版)|Nicer look (colors, layout)\n想要地圖或距離|Map or distance\n想要評分或評論|Ratings or reviews"},
+{id:"clear",type:"radio",req:0,zh:"選單清不清楚?",en:"Is the menu clear?",opts:"很清楚|Very clear\n還好|OK\n有點亂|A bit confusing"},
+{id:"err",type:"long",req:0,zh:"資料有錯嗎?(店搬家、歇業、時間不對)",en:"Any wrong data? (moved, closed, wrong hours)",opts:""},
+{id:"other",type:"long",req:0,zh:"其他建議",en:"Other suggestions",opts:""}]}};
+var K1="fb-cfg-v2",K2="fb-data-v2",LK="fb-lang-v2",canStore=true,mem={};
+function gj(k,d){try{var r=localStorage.getItem(k);return r?JSON.parse(r):d}catch(e){canStore=false;return mem[k]!==undefined?mem[k]:d}}
+function sj(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){canStore=false}}
+var cfg=gj(K1,null)||DEF(),data=gj(K2,[]),lang=gj(LK,"zh");
 function $(i){return document.getElementById(i)}
-function load(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):[]}catch(e){canStore=false;return mem}}
-function save(a){mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){canStore=false}}
-var data=load();
+function el(tag,txt,cls,par){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(par)par.appendChild(e);return e}
+function t(k){return T[lang][k]}
+function pick(o){return lang==="en"&&o.en?o.en:(o.zh||o.en||"")}
+function parse(s){return(s||"").split("\n").map(function(x){return x.trim()}).filter(Boolean).map(function(l){var p=l.split("|");return{zh:p[0].trim(),en:(p[1]||"").trim()}})}
+function key(o){return o.zh||o.en}
+function saveCfg(){sj(K1,cfg)}
 
-FEATS.forEach(function(t,i){var l=document.createElement("label");l.className="opt";var c=document.createElement("input");c.type="checkbox";c.value=i;c.name="feat";l.appendChild(c);l.appendChild(document.createTextNode(t));$("feat").appendChild(l)});
-CLEAR.forEach(function(t){var l=document.createElement("label");l.className="opt";var c=document.createElement("input");c.type="radio";c.name="clear";c.value=t;l.appendChild(c);l.appendChild(document.createTextNode(t));$("clear").appendChild(l)});
+function applyLang(){
+  document.documentElement.lang=lang==="en"?"en":"zh-Hant";$("lang").textContent=lang==="en"?"中文":"EN";
+  [].forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=t(e.dataset.t)});
+  $("ttl").textContent=pick(cfg.title);$("sub").textContent=pick(cfg.sub);
+  $("sigStar").hidden=!cfg.sigReq;$("wipe").textContent=t("wipe");
+}
+
+/* 表單 */
+function buildForm(){
+  var box=$("qs");box.textContent="";
+  cfg.qs.forEach(function(q){
+    var f=el("fieldset",null,null,box),lg=el("legend",pick(q),null,f);if(q.req)el("span","*","req",lg);
+    f.dataset.q=q.id;
+    if(q.type==="short"||q.type==="number"){var i=el("input",null,null,f);i.type=q.type==="number"?"number":"text";if(q.type==="number"){i.min=1;i.inputMode="numeric"}}
+    else if(q.type==="long"){var a=el("textarea",null,null,f);a.rows=2}
+    else{parse(q.opts).forEach(function(o){var l=el("label",null,"opt",f),c=el("input",null,null,l);c.type=q.type==="check"?"checkbox":"radio";c.name="q_"+q.id;c.value=key(o);l.appendChild(document.createTextNode(pick(o)))})}
+  });
+}
+function collect(){
+  var a={};
+  cfg.qs.forEach(function(q){var f=document.querySelector('fieldset[data-q="'+q.id+'"]');if(!f)return;
+    if(q.type==="check")a[q.id]=[].slice.call(f.querySelectorAll("input:checked")).map(function(c){return c.value});
+    else if(q.type==="radio"){var c=f.querySelector("input:checked");a[q.id]=c?c.value:""}
+    else{var v=f.querySelector("input,textarea").value.trim();a[q.id]=q.type==="number"&&v!==""?Number(v):v}});
+  return a;
+}
+function empty(v){return v===""||v==null||(Array.isArray(v)&&!v.length)}
 
 /* 簽名板 */
 var cv=$("sig"),ctx,drawing=false,signed=false;
-function fit(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx=cv.getContext("2d");ctx.scale(d,d);ctx.lineWidth=2.5;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#111";signed=false}
+function fit(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;ctx=cv.getContext("2d");ctx.scale(d,d);ctx.lineWidth=2.5;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#111";signed=false}
 function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-cv.addEventListener("pointerdown",function(e){drawing=true;cv.setPointerCapture(e.pointerId);var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+0.1,p.y+0.1);ctx.stroke();signed=true;e.preventDefault()});
+cv.addEventListener("pointerdown",function(e){drawing=true;cv.setPointerCapture(e.pointerId);var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y+.1);ctx.stroke();signed=true;e.preventDefault()});
 cv.addEventListener("pointermove",function(e){if(!drawing)return;var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();e.preventDefault()});
 ["pointerup","pointercancel"].forEach(function(n){cv.addEventListener(n,function(){drawing=false})});
-$("clr").onclick=fit;
-fit();window.addEventListener("resize",function(){if(!signed)fit()});
+$("clr").onclick=fit;window.addEventListener("resize",function(){if(!signed)fit()});
 
-/* 送出 */
 $("send").onclick=function(){
-  var g=parseInt($("grp").value,10),err=$("err");
-  if(!(g>=1&&g<=30)){err.textContent="請填組別(1~30 的數字)";return}
-  if(!signed){err.textContent="請在簽名框內簽名";return}
-  var feats=[].slice.call(document.querySelectorAll("input[name=feat]:checked")).map(function(c){return +c.value});
-  var cl=document.querySelector("input[name=clear]:checked");
-  data.push({t:new Date().toISOString(),group:g,name:$("nm").value.trim(),feats:feats,clear:cl?cl.value:"",dataErr:$("dataErr").value.trim(),other:$("other").value.trim(),sig:cv.toDataURL("image/png")});
-  save(data);err.textContent="";
+  var a=collect(),err=$("err");
+  for(var i=0;i<cfg.qs.length;i++){var q=cfg.qs[i];if(q.req&&empty(a[q.id])){err.textContent=t("needQ")+pick(q);return}}
+  if(cfg.sigReq&&!signed){err.textContent=t("needSig");return}
+  data.push({t:new Date().toISOString(),a:a,sig:signed?cv.toDataURL("image/png"):""});sj(K2,data);err.textContent="";
   $("formBox").hidden=true;$("thanks").hidden=false;
 };
-$("again").onclick=function(){
-  ["grp","nm","dataErr","other"].forEach(function(i){$(i).value=""});
-  [].forEach.call(document.querySelectorAll("input[name=feat],input[name=clear]"),function(c){c.checked=false});
-  fit();$("thanks").hidden=true;$("formBox").hidden=false;window.scrollTo(0,0);
-};
+$("again").onclick=function(){buildForm();fit();$("thanks").hidden=true;$("formBox").hidden=false;window.scrollTo(0,0)};
 
-/* 分頁切換 */
-function show(stats){$("viewForm").hidden=stats;$("viewStats").hidden=!stats;$("tabForm").className=stats?"":"on";$("tabStats").className=stats?"on":"";if(stats)render()}
-$("tabForm").onclick=function(){show(false);if(!$("formBox").hidden)fit()};
-$("tabStats").onclick=function(){show(true)};
+/* 分頁 */
+var cur="Form";
+function show(n){cur=n;["Form","Stats","Edit"].forEach(function(x){$("v"+x).hidden=x!==n;$("tab"+x).className=x===n?"on":""});
+  if(n==="Stats")renderStats();if(n==="Edit")renderEdit();if(n==="Form"&&!$("formBox").hidden){buildForm();fit()}}
+["Form","Stats","Edit"].forEach(function(x){$("tab"+x).onclick=function(){show(x)}});
+$("lang").onclick=function(){lang=lang==="zh"?"en":"zh";sj(LK,lang);applyLang();if(cur==="Form"){if(!$("formBox").hidden)buildForm()}else if(cur==="Stats")renderStats();else renderEdit()};
 
 /* 統計 */
-function addText(parent,tag,txt){var e=document.createElement(tag);e.textContent=txt;parent.appendChild(e);return e}
-function render(){
-  var gs={};data.forEach(function(r){gs[r.group]=1});
+function sigTable(parent){
+  var rows=data.slice().sort(function(x,y){return(x.a.group||0)-(y.a.group||0)});
+  var tb=el("table",null,null,parent);tb.style.cssText="width:100%;border-collapse:collapse;font-size:14px";
+  rows.forEach(function(r){var tr=el("tr",null,null,tb);tr.style.borderBottom="1px solid var(--line)";
+    el("td",r.a.group?t("group")+r.a.group+(lang==="zh"?" 組":""):"—",null,tr).style.padding="6px";
+    el("td",r.a.name||"—",null,tr).style.padding="6px";
+    var td=el("td",null,null,tr);if(r.sig){var im=el("img",null,null,td);im.src=r.sig;im.alt="";im.style.cssText="height:44px;background:#fff;border-radius:4px;border:1px solid var(--line)"}});
+}
+function renderStats(){
+  var gs={};data.forEach(function(r){if(r.a.group)gs[r.a.group]=1});
   var gl=Object.keys(gs).map(Number).sort(function(a,b){return a-b});
-  $("nGroups").textContent=gl.length;
-  $("groupList").textContent=gl.length?"第 "+gl.join("、")+" 組":"還沒有資料";
-  $("nResp").textContent=data.length;
-  var cnt=FEATS.map(function(_,i){return data.filter(function(r){return r.feats.indexOf(i)>=0}).length});
-  var mx=Math.max.apply(null,cnt.concat([1])),box=$("featStat");box.textContent="";
-  FEATS.map(function(t,i){return{t:t,n:cnt[i]}}).sort(function(a,b){return b.n-a.n}).forEach(function(o){
-    var d=document.createElement("div");addText(d,"div",o.t);var b=addText(d,"div","");b.className="bar";b.style.width=(o.n/mx*100)+"%";
-    box.appendChild(d);addText(box,"div",String(o.n))});
-  var tx=$("texts");tx.textContent="";var any=false;
-  data.forEach(function(r){[["資料有錯",r.dataErr],["建議",r.other]].forEach(function(p){if(p[1]){any=true;var d=addText(tx,"div","第 "+r.group+" 組・"+p[0]+":"+p[1]);d.style.padding="4px 0";d.style.borderBottom="1px solid var(--line)"}})});
-  if(!any)addText(tx,"div","(還沒有文字建議)").className="sub";
-  $("storeNote").textContent=canStore?"資料存在這台裝置的瀏覽器裡,請用同一台裝置收集,並在活動後下載備份。":"這個瀏覽器不允許儲存,重新整理後資料會消失,請隨時下載備份。";
+  $("nG").textContent=gl.length;$("gList").textContent=gl.length?gl.join(", "):t("noData");$("nR").textContent=data.length;
+  var box=$("statQs");box.textContent="";
+  cfg.qs.forEach(function(q){
+    if(q.g||q.type==="number"&&0)return;
+    var c=el("div",null,"card",box);el("b",pick(q),null,c);
+    if(q.type==="check"||q.type==="radio"){
+      var cnt={},lab={};parse(q.opts).forEach(function(o){cnt[key(o)]=0;lab[key(o)]=pick(o)});
+      data.forEach(function(r){var v=r.a[q.id];(Array.isArray(v)?v:v?[v]:[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1})});
+      var ks=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}),mx=Math.max.apply(null,ks.map(function(k){return cnt[k]}).concat([1]));
+      var g=el("div",null,"stat",c);g.style.marginTop="10px";
+      ks.forEach(function(k){var d=el("div",lab[k]||k+" ("+t("other")+")",null,g);var b=el("div",null,"bar",d);b.style.width=cnt[k]/mx*100+"%";el("div",String(cnt[k]),null,g)});
+    }else{
+      var any=false;data.forEach(function(r){var v=r.a[q.id];if(v!==""&&v!=null){any=true;var d=el("div",(r.a.group?t("group")+r.a.group+(lang==="zh"?" 組":"")+": ":"")+v,null,c);d.style.cssText="padding:4px 0;border-bottom:1px solid var(--line)"}});
+      if(!any)el("div",t("noData"),"sub",c);
+    }
+  });
+  var sg=$("sigs");sg.textContent="";if(data.length)sigTable(sg);else el("div",t("noData"),"sub",sg);
+  $("note").textContent=canStore?t("noteOk"):t("noteBad");
 }
 
 /* 下載 */
-function q(s){return '"'+String(s).replace(/"/g,'""')+'"'}
+function q2(s){return'"'+String(s).replace(/"/g,'""')+'"'}
 async function out(name,text){
   try{if(window.claude&&window.claude.use){var d=await window.claude.use("downloads");if(d){await d.save({filename:name,data:text});return}}}catch(e){}
   try{var b=new Blob([text],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000);return}catch(e){}
-  var f=$("fallback");f.hidden=false;f.value=text;f.select();
+  var f=$("fb");f.hidden=false;f.value=text;f.select();
 }
 $("dlCsv").onclick=function(){
-  var rows=["時間,組別,姓名,功能建議,選單清晰度,資料錯誤,其他建議"];
-  data.forEach(function(r){rows.push([r.t,r.group,q(r.name),q(r.feats.map(function(i){return FEATS[i]}).join("|")),r.clear,q(r.dataErr),q(r.other)].join(","))});
-  out("eatnow-feedback.csv","\ufeff"+rows.join("\n"));
+  var rows=[["time"].concat(cfg.qs.map(function(x){return q2(x.zh||x.en)})).join(",")];
+  data.forEach(function(r){rows.push([r.t].concat(cfg.qs.map(function(x){var v=r.a[x.id];return q2(Array.isArray(v)?v.join("|"):(v==null?"":v))})).join(","))});
+  out("feedback.csv","\ufeff"+rows.join("\n"));
 };
-$("dlSig").onclick=function(){out("eatnow-signatures.json",JSON.stringify(data.map(function(r){return{t:r.t,group:r.group,name:r.name,sig:r.sig}})))};
-$("wipe").onclick=function(){if(this.dataset.ok){data=[];save(data);delete this.dataset.ok;this.textContent="清空所有資料";render()}else{this.dataset.ok="1";this.textContent="再按一次確認清空"}};
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+$("dlSheet").onclick=function(){
+  var rows=data.slice().sort(function(x,y){return(x.a.group||0)-(y.a.group||0)}).map(function(r,i){return"<tr><td>"+(i+1)+"</td><td>"+esc(r.a.group||"")+"</td><td>"+esc(r.a.name||"")+"</td><td>"+(r.sig?'<img src="'+r.sig+'">':"")+"</td></tr>"}).join("");
+  out("signatures.html",'<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>簽名總表 Signature sheet</title><style>body{font-family:system-ui,"Microsoft JhengHei",sans-serif;margin:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px 10px;text-align:left}img{height:50px}</style></head><body><h2>'+esc(cfg.title.zh||cfg.title.en)+' 簽名總表 / Signature sheet</h2><p>'+data.length+'</p><table><tr><th>#</th><th>組別 Group</th><th>姓名 Name</th><th>簽名 Signature</th></tr>'+rows+"</table></body></html>");
+};
+$("dlSig").onclick=function(){out("signatures.json",JSON.stringify(data))};
+$("wipe").onclick=function(){if(this.dataset.ok){data=[];sj(K2,data);delete this.dataset.ok;this.textContent=t("wipe");renderStats()}else{this.dataset.ok="1";this.textContent=t("wipe2")}};
+
+/* 編輯 */
+function bindTop(id,o,f){var e=$(id);e.value=o[f]||"";e.oninput=function(){o[f]=e.value;saveCfg();applyLang()}}
+function renderEdit(){
+  bindTop("tZh",cfg.title,"zh");bindTop("tEn",cfg.title,"en");bindTop("sZh",cfg.sub,"zh");bindTop("sEn",cfg.sub,"en");
+  var sr=$("sigReq");sr.checked=!!cfg.sigReq;sr.onchange=function(){cfg.sigReq=sr.checked;saveCfg();applyLang()};
+  var box=$("qEd");box.textContent="";
+  cfg.qs.forEach(function(q,i){
+    var d=el("div",null,"qe",box);
+    if(q.g)el("div",t("gTag"),"sub",d);
+    el("label",t("qZh"),null,d);var z=el("input",null,null,d);z.type="text";z.value=q.zh||"";z.oninput=function(){q.zh=z.value;saveCfg()};
+    el("label",t("qEn"),null,d);var e=el("input",null,null,d);e.type="text";e.value=q.en||"";e.oninput=function(){q.en=e.value;saveCfg()};
+    var r=el("div",null,"row",d);
+    var sel=el("select",null,null,r);sel.style.width="auto";sel.disabled=!!q.g;
+    [["short","tShort"],["long","tLong"],["number","tNum"],["check","tCheck"],["radio","tRadio"]].forEach(function(p){var o=el("option",t(p[1]),null,sel);o.value=p[0];if(q.type===p[0])o.selected=true});
+    var ob;sel.onchange=function(){q.type=sel.value;saveCfg();ob.hidden=!(q.type==="check"||q.type==="radio")};
+    var lb=el("label",null,"chk",r),cb=el("input",null,null,lb);cb.type="checkbox";cb.checked=!!q.req;cb.onchange=function(){q.req=cb.checked?1:0;saveCfg()};lb.appendChild(document.createTextNode(t("req")));lb.style.margin="0";lb.style.color="var(--ink)";
+    var bu=el("button",t("up"),"sm",r);bu.onclick=function(){if(i>0){cfg.qs.splice(i-1,0,cfg.qs.splice(i,1)[0]);saveCfg();renderEdit()}};
+    var bd=el("button",t("dn"),"sm",r);bd.onclick=function(){if(i<cfg.qs.length-1){cfg.qs.splice(i+1,0,cfg.qs.splice(i,1)[0]);saveCfg();renderEdit()}};
+    var bx=el("button",t("delQ"),"sm",r);bx.onclick=function(){if(bx.dataset.ok){cfg.qs.splice(i,1);saveCfg();renderEdit()}else{bx.dataset.ok=1;bx.textContent=t("confirmDel")}};
+    ob=el("div",null,null,d);ob.hidden=!(q.type==="check"||q.type==="radio");
+    el("label",t("opts"),null,ob);var ta=el("textarea",null,null,ob);ta.rows=4;ta.value=q.opts||"";ta.oninput=function(){q.opts=ta.value;saveCfg()};
+  });
+}
+$("addQ").onclick=function(){cfg.qs.push({id:"q"+Date.now(),type:"short",req:0,zh:"新題目",en:"New question",opts:""});saveCfg();renderEdit()};
+$("reset").onclick=function(){var b=$("reset");if(b.dataset.ok){cfg=DEF();saveCfg();delete b.dataset.ok;b.textContent=t("reset");applyLang();renderEdit()}else{b.dataset.ok=1;b.textContent=t("confirmReset")}};
+
+applyLang();buildForm();show("Form");
+setTimeout(fit,50);
 })();
 </script>
 </body>
