@@ -59,6 +59,7 @@ canvas{width:100%;height:150px;border:2px dashed #e9d4c0;border-radius:12px;back
 <section id="vStats" hidden>
 <div class="card"><div class="sub" style="margin:0" data-t="groups"></div><div class="big" id="nG">0</div><div class="sub" id="gList" style="margin:0"></div></div>
 <div class="card"><div class="sub" style="margin:0" data-t="resp"></div><div class="big" id="nR">0</div></div>
+<div class="row" style="margin:0 0 12px"><span class="sub" style="margin:0" data-t="chartMode"></span><select id="cm" style="width:auto"></select></div>
 <div id="statQs"></div>
 <div class="card"><b data-t="sigs"></b><div id="sigs" class="wrap" style="margin-top:8px"></div></div>
 <div class="card">
@@ -74,6 +75,7 @@ canvas{width:100%;height:150px;border:2px dashed #e9d4c0;border-radius:12px;back
 <div class="card"><p class="sub" data-t="editHint"></p>
 <label class="sub" data-t="eTitle"></label><div class="row" style="margin-top:2px"><input type="text" id="tZh" placeholder="中文"><input type="text" id="tEn" placeholder="English"></div>
 <label class="sub" data-t="eSub"></label><div class="row" style="margin-top:2px"><input type="text" id="sZh" placeholder="中文"><input type="text" id="sEn" placeholder="English"></div>
+<label class="sub" data-t="nGroups"></label><div class="row" style="margin-top:2px"><input type="number" id="nGrp" min="1" max="99" style="width:100px"></div>
 <div class="row"><label class="chk"><input type="checkbox" id="sigReq"><span data-t="sigReq"></span></label></div></div>
 <div id="qEd"></div>
 <div class="row"><button type="button" id="addQ" data-t="addQ"></button><button type="button" id="reset" data-t="reset"></button></div>
@@ -82,9 +84,9 @@ canvas{width:100%;height:150px;border:2px dashed #e9d4c0;border-radius:12px;back
 
 <script>
 (function(){
-var T={zh:{tabForm:"填寫回饋",tabStats:"統計",tabEdit:"編輯問卷",sig:"簽名",sigHint:"用手指或滑鼠在框內簽名",clear:"清除重簽",send:"送出回饋",thanks:"謝謝你!",thanksSub:"已收到你的回饋。",again:"下一位同學填寫",groups:"收集到的組別數",resp:"總回覆數",sigs:"簽名總表",dlCsv:"下載 CSV(不含簽名圖)",dlSheet:"下載簽名總表(可列印網頁)",dlSig:"下載簽名圖資料(JSON)",wipe:"清空所有回覆",wipe2:"再按一次確認清空",noData:"(還沒有資料)",needSig:"請在簽名框內簽名",needQ:"這題必填:",noteOk:"資料存在這台裝置的瀏覽器裡,請用同一台裝置收集,並在活動後下載備份。",noteBad:"這個瀏覽器不允許儲存,重新整理後資料會消失,請隨時下載備份。",editHint:"改動會自動儲存。已收集的回覆不會被刪除,但若改了選項文字,舊回覆會分開統計。選項每行一個,可用「|」加英文,例如:很清楚|Very clear",eTitle:"標題(中文 / English)",eSub:"副標題(中文 / English)",sigReq:"簽名必填",addQ:"+ 新增題目",reset:"還原預設問卷",delQ:"刪除",up:"上移",dn:"下移",qZh:"題目(中文)",qEn:"題目(English)",qType:"題型",req:"必填",opts:"選項",tShort:"短文字",tLong:"長文字",tNum:"數字",tCheck:"複選",tRadio:"單選",gTag:"組別題(用來計算收集到幾組)",group:"組",confirmDel:"再按一次刪除",confirmReset:"再按一次確認還原",other:"其他"},
-en:{tabForm:"Feedback",tabStats:"Stats",tabEdit:"Edit form",sig:"Signature",sigHint:"Sign with your finger or mouse",clear:"Clear",send:"Submit",thanks:"Thank you!",thanksSub:"Your feedback has been received.",again:"Next person",groups:"Groups collected",resp:"Total responses",sigs:"Signature sheet",dlCsv:"Download CSV (no signatures)",dlSheet:"Download signature sheet (printable)",dlSig:"Download signature data (JSON)",wipe:"Clear all responses",wipe2:"Press again to confirm",noData:"(No data yet)",needSig:"Please sign in the box",needQ:"Required: ",noteOk:"Data is stored in this device’s browser. Use one device and download a backup afterwards.",noteBad:"This browser blocks storage; data is lost on refresh. Download backups often.",editHint:"Changes save automatically. Existing responses are kept, but if you rename an option, old answers are counted separately. One option per line; add English with | e.g. 很清楚|Very clear",eTitle:"Title (Chinese / English)",eSub:"Subtitle (Chinese / English)",sigReq:"Signature required",addQ:"+ Add question",reset:"Restore default form",delQ:"Delete",up:"Up",dn:"Down",qZh:"Question (Chinese)",qEn:"Question (English)",qType:"Type",req:"Required",opts:"Options",tShort:"Short text",tLong:"Long text",tNum:"Number",tCheck:"Checkboxes",tRadio:"Single choice",gTag:"Group question (used to count groups)",group:"Group ",confirmDel:"Press again to delete",confirmReset:"Press again to restore",other:"Other"}};
-var DEF=function(){return{title:{zh:"EatNow 使用者回饋單",en:"EatNow User Feedback"},sub:{zh:"試玩完花 30 秒填一下就好,謝謝!",en:"Takes 30 seconds after trying the program. Thank you!"},sigReq:true,qs:[
+var T={zh:{tabForm:"填寫回饋",tabStats:"統計",tabEdit:"編輯問卷",sig:"簽名",sigHint:"用手指或滑鼠在框內簽名",clear:"清除重簽",send:"送出回饋",thanks:"謝謝你!",thanksSub:"已收到你的回饋。",again:"再填寫一份回饋",groups:"收集到的組別數",resp:"總回覆數",sigs:"簽名總表",dlCsv:"下載 CSV(不含簽名圖)",dlSheet:"下載簽名總表(可列印網頁)",dlSig:"下載簽名圖資料(JSON)",wipe:"清空所有回覆",chartMode:"圖表樣式",cAuto:"自動",cPie:"圓餅圖",cBar:"長條圖",choose:"請選擇",nGroups:"全班組數(組別下拉選單的選項數)",wipe2:"再按一次確認清空",noData:"(還沒有資料)",needSig:"請在簽名框內簽名",needQ:"這題必填:",noteOk:"資料存在這台裝置的瀏覽器裡,請用同一台裝置收集,並在活動後下載備份。",noteBad:"這個瀏覽器不允許儲存,重新整理後資料會消失,請隨時下載備份。",editHint:"改動會自動儲存。已收集的回覆不會被刪除,但若改了選項文字,舊回覆會分開統計。選項每行一個,可用「|」加英文,例如:很清楚|Very clear",eTitle:"標題(中文 / English)",eSub:"副標題(中文 / English)",sigReq:"簽名必填",addQ:"+ 新增題目",reset:"還原預設問卷",delQ:"刪除",up:"上移",dn:"下移",qZh:"題目(中文)",qEn:"題目(English)",qType:"題型",req:"必填",opts:"選項",tShort:"短文字",tLong:"長文字",tNum:"數字",tCheck:"複選",tRadio:"單選",gTag:"組別題(用來計算收集到幾組)",group:"組",confirmDel:"再按一次刪除",confirmReset:"再按一次確認還原",other:"其他"},
+en:{tabForm:"Feedback",tabStats:"Stats",tabEdit:"Edit form",sig:"Signature",sigHint:"Sign with your finger or mouse",clear:"Clear",send:"Submit",thanks:"Thank you!",thanksSub:"Your feedback has been received.",again:"Fill in another response",groups:"Groups collected",resp:"Total responses",sigs:"Signature sheet",dlCsv:"Download CSV (no signatures)",dlSheet:"Download signature sheet (printable)",dlSig:"Download signature data (JSON)",wipe:"Clear all responses",chartMode:"Chart style",cAuto:"Auto",cPie:"Pie",cBar:"Bar",choose:"Select",nGroups:"Number of groups (options in the group dropdown)",wipe2:"Press again to confirm",noData:"(No data yet)",needSig:"Please sign in the box",needQ:"Required: ",noteOk:"Data is stored in this device’s browser. Use one device and download a backup afterwards.",noteBad:"This browser blocks storage; data is lost on refresh. Download backups often.",editHint:"Changes save automatically. Existing responses are kept, but if you rename an option, old answers are counted separately. One option per line; add English with | e.g. 很清楚|Very clear",eTitle:"Title (Chinese / English)",eSub:"Subtitle (Chinese / English)",sigReq:"Signature required",addQ:"+ Add question",reset:"Restore default form",delQ:"Delete",up:"Up",dn:"Down",qZh:"Question (Chinese)",qEn:"Question (English)",qType:"Type",req:"Required",opts:"Options",tShort:"Short text",tLong:"Long text",tNum:"Number",tCheck:"Checkboxes",tRadio:"Single choice",gTag:"Group question (used to count groups)",group:"Group ",confirmDel:"Press again to delete",confirmReset:"Press again to restore",other:"Other"}};
+var DEF=function(){return{title:{zh:"EatNow 使用者回饋單",en:"EatNow User Feedback"},sub:{zh:"試玩完花 30 秒填一下就好,謝謝!",en:"Takes 30 seconds after trying the program. Thank you!"},sigReq:true,nGroups:20,qs:[
 {id:"group",g:1,type:"number",req:1,zh:"你是哪一組?",en:"Which group are you from?",opts:""},
 {id:"name",type:"short",req:0,zh:"姓名(選填)",en:"Name (optional)",opts:""},
 {id:"feat",type:"check",req:0,zh:"你覺得最需要改進什麼?(可複選)",en:"What needs the most improvement? (multiple)",opts:"隨機推薦想要「再抽一次」|Add a re-roll for random pick\n店家太多,想要分頁顯示|Paginate long lists\n想看到資料是否已確認|Show whether data is verified\n想直接看到「現在營業中」標示|Show an open-now label\n選單想要能「返回上一層」|Add a back option in menus\n想要更多排序方式|More sorting options\n想排除「今天不想吃的店」|Exclude places I skipped today\n畫面想更好看(顏色、排版)|Nicer look (colors, layout)\n想要地圖或距離|Map or distance\n想要評分或評論|Ratings or reviews"},
@@ -94,7 +96,7 @@ var DEF=function(){return{title:{zh:"EatNow 使用者回饋單",en:"EatNow User 
 var K1="fb-cfg-v2",K2="fb-data-v2",LK="fb-lang-v2",canStore=true,mem={};
 function gj(k,d){try{var r=localStorage.getItem(k);return r?JSON.parse(r):d}catch(e){canStore=false;return mem[k]!==undefined?mem[k]:d}}
 function sj(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){canStore=false}}
-var cfg=gj(K1,null)||DEF(),data=gj(K2,[]),lang=gj(LK,"zh");
+var cfg=gj(K1,null)||DEF(),data=gj(K2,[]),lang=gj(LK,"zh"),CK="fb-chart-v2",chartMode=gj(CK,"auto");
 function $(i){return document.getElementById(i)}
 function el(tag,txt,cls,par){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(par)par.appendChild(e);return e}
 function t(k){return T[lang][k]}
@@ -116,7 +118,8 @@ function buildForm(){
   cfg.qs.forEach(function(q){
     var f=el("fieldset",null,null,box),lg=el("legend",pick(q),null,f);if(q.req)el("span","*","req",lg);
     f.dataset.q=q.id;
-    if(q.type==="short"||q.type==="number"){var i=el("input",null,null,f);i.type=q.type==="number"?"number":"text";if(q.type==="number"){i.min=1;i.inputMode="numeric"}}
+    if(q.g){var sl=el("select",null,null,f),o0=el("option",t("choose"),null,sl);o0.value="";for(var n=1;n<=(cfg.nGroups||20);n++){var o=el("option",lang==="en"?"Group "+n:"第 "+n+" 組",null,sl);o.value=n}}
+    else if(q.type==="short"||q.type==="number"){var i=el("input",null,null,f);i.type=q.type==="number"?"number":"text";if(q.type==="number"){i.min=1;i.inputMode="numeric"}}
     else if(q.type==="long"){var a=el("textarea",null,null,f);a.rows=2}
     else{parse(q.opts).forEach(function(o){var l=el("label",null,"opt",f),c=el("input",null,null,l);c.type=q.type==="check"?"checkbox":"radio";c.name="q_"+q.id;c.value=key(o);l.appendChild(document.createTextNode(pick(o)))})}
   });
@@ -126,14 +129,14 @@ function collect(){
   cfg.qs.forEach(function(q){var f=document.querySelector('fieldset[data-q="'+q.id+'"]');if(!f)return;
     if(q.type==="check")a[q.id]=[].slice.call(f.querySelectorAll("input:checked")).map(function(c){return c.value});
     else if(q.type==="radio"){var c=f.querySelector("input:checked");a[q.id]=c?c.value:""}
-    else{var v=f.querySelector("input,textarea").value.trim();a[q.id]=q.type==="number"&&v!==""?Number(v):v}});
+    else{var v=f.querySelector("input,textarea,select").value.trim();a[q.id]=q.type==="number"&&v!==""?Number(v):v}});
   return a;
 }
 function empty(v){return v===""||v==null||(Array.isArray(v)&&!v.length)}
 
 /* 簽名板 */
 var cv=$("sig"),ctx,drawing=false,signed=false;
-function fit(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;ctx=cv.getContext("2d");ctx.scale(d,d);ctx.lineWidth=2.5;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#111";signed=false}
+function fit(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;signed=false;if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;ctx=cv.getContext("2d");ctx.scale(d,d);ctx.lineWidth=2.5;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#111";signed=false}
 function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 cv.addEventListener("pointerdown",function(e){drawing=true;cv.setPointerCapture(e.pointerId);var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y+.1);ctx.stroke();signed=true;e.preventDefault()});
 cv.addEventListener("pointermove",function(e){if(!drawing)return;var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();e.preventDefault()});
@@ -147,7 +150,7 @@ $("send").onclick=function(){
   data.push({t:new Date().toISOString(),a:a,sig:signed?cv.toDataURL("image/png"):""});sj(K2,data);err.textContent="";
   $("formBox").hidden=true;$("thanks").hidden=false;
 };
-$("again").onclick=function(){buildForm();fit();$("thanks").hidden=true;$("formBox").hidden=false;window.scrollTo(0,0)};
+$("again").onclick=function(){$("thanks").hidden=true;$("formBox").hidden=false;$("err").textContent="";buildForm();fit();window.scrollTo(0,0)};
 
 /* 分頁 */
 var cur="Form";
@@ -165,7 +168,23 @@ function sigTable(parent){
     el("td",r.a.name||"—",null,tr).style.padding="6px";
     var td=el("td",null,null,tr);if(r.sig){var im=el("img",null,null,td);im.src=r.sig;im.alt="";im.style.cssText="height:44px;background:#fff;border-radius:4px;border:1px solid var(--line)"}});
 }
+var PAL=["#f29469","#f7c46c","#8fcfb0","#8ab6e8","#c3a6e0","#f2a0b8","#b5c97a","#e8b89a","#9ad0d6","#d6c1a3"];
+function drawPie(c,ks,cnt,lab){
+  var tot=ks.reduce(function(s,k){return s+cnt[k]},0),w=el("div",null,"row",c);w.style.gap="16px";
+  if(!tot){el("div",t("noData"),"sub",w);return}
+  var NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg"),a0=0;
+  sv.setAttribute("viewBox","-1 -1 2 2");sv.style.cssText="width:150px;height:150px;flex:none;transform:rotate(-90deg)";
+  ks.forEach(function(k,i){if(!cnt[k])return;var f=cnt[k]/tot,p;
+    if(f>=.9999){p=document.createElementNS(NS,"circle");p.setAttribute("r","1")}
+    else{var a1=a0+f*2*Math.PI;p=document.createElementNS(NS,"path");p.setAttribute("d","M0 0 L"+Math.cos(a0)+" "+Math.sin(a0)+" A1 1 0 "+(f>.5?1:0)+" 1 "+Math.cos(a1)+" "+Math.sin(a1)+" Z");a0=a1}
+    p.setAttribute("fill",PAL[i%PAL.length]);p.setAttribute("stroke","#fff");p.setAttribute("stroke-width","0.02");sv.appendChild(p)});
+  w.appendChild(sv);
+  var lg=el("div",null,null,w);lg.style.cssText="flex:1;min-width:150px;font-size:14px";
+  ks.forEach(function(k,i){var r=el("div",null,null,lg);r.style.cssText="display:flex;gap:8px;align-items:center;padding:2px 0";var sw=el("span",null,null,r);sw.style.cssText="width:12px;height:12px;border-radius:3px;flex:none;background:"+PAL[i%PAL.length];el("span",(lab[k]||k+" ("+t("other")+")")+" · "+cnt[k]+"("+Math.round(cnt[k]/tot*100)+"%)",null,r)});
+}
 function renderStats(){
+  var cmEl=$("cm");cmEl.textContent="";[["auto","cAuto"],["pie","cPie"],["bar","cBar"]].forEach(function(p){var o=el("option",t(p[1]),null,cmEl);o.value=p[0];if(chartMode===p[0])o.selected=true});
+  cmEl.onchange=function(){chartMode=cmEl.value;sj(CK,chartMode);renderStats()};
   var gs={};data.forEach(function(r){if(r.a.group)gs[r.a.group]=1});
   var gl=Object.keys(gs).map(Number).sort(function(a,b){return a-b});
   $("nG").textContent=gl.length;$("gList").textContent=gl.length?gl.join(", "):t("noData");$("nR").textContent=data.length;
@@ -177,8 +196,10 @@ function renderStats(){
       var cnt={},lab={};parse(q.opts).forEach(function(o){cnt[key(o)]=0;lab[key(o)]=pick(o)});
       data.forEach(function(r){var v=r.a[q.id];(Array.isArray(v)?v:v?[v]:[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1})});
       var ks=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}),mx=Math.max.apply(null,ks.map(function(k){return cnt[k]}).concat([1]));
-      var g=el("div",null,"stat",c);g.style.marginTop="10px";
-      ks.forEach(function(k){var d=el("div",lab[k]||k+" ("+t("other")+")",null,g);var b=el("div",null,"bar",d);b.style.width=cnt[k]/mx*100+"%";el("div",String(cnt[k]),null,g)});
+      var mode=chartMode==="auto"?(q.type==="radio"?"pie":"bar"):chartMode;
+      if(mode==="pie")drawPie(c,ks,cnt,lab);
+      else{var g=el("div",null,"stat",c);g.style.marginTop="10px";
+        ks.forEach(function(k){var d=el("div",lab[k]||k+" ("+t("other")+")",null,g);var b=el("div",null,"bar",d);b.style.width=cnt[k]/mx*100+"%";el("div",String(cnt[k]),null,g)})}
     }else{
       var any=false;data.forEach(function(r){var v=r.a[q.id];if(v!==""&&v!=null){any=true;var d=el("div",(r.a.group?t("group")+r.a.group+(lang==="zh"?" 組":"")+": ":"")+v,null,c);d.style.cssText="padding:4px 0;border-bottom:1px solid var(--line)"}});
       if(!any)el("div",t("noData"),"sub",c);
@@ -212,6 +233,7 @@ $("wipe").onclick=function(){if(this.dataset.ok){data=[];sj(K2,data);delete this
 function bindTop(id,o,f){var e=$(id);e.value=o[f]||"";e.oninput=function(){o[f]=e.value;saveCfg();applyLang()}}
 function renderEdit(){
   bindTop("tZh",cfg.title,"zh");bindTop("tEn",cfg.title,"en");bindTop("sZh",cfg.sub,"zh");bindTop("sEn",cfg.sub,"en");
+  var ng=$("nGrp");ng.value=cfg.nGroups||20;ng.oninput=function(){var v=parseInt(ng.value,10);if(v>=1&&v<=99){cfg.nGroups=v;saveCfg()}};
   var sr=$("sigReq");sr.checked=!!cfg.sigReq;sr.onchange=function(){cfg.sigReq=sr.checked;saveCfg();applyLang()};
   var box=$("qEd");box.textContent="";
   cfg.qs.forEach(function(q,i){
